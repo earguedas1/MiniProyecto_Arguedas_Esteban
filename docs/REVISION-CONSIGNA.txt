@@ -4,12 +4,11 @@ Elite Car Detailing - 28 de noviembre de 2026, Costa Rica
 ACTUALIZACIÓN DE PUBLICACIÓN
 Este informe recoge la auditoría local anterior a la publicación. Las menciones
 "PENDIENTE" sobre GitHub describen ese momento, no una ausencia actual de código.
-La aplicación se propuso en el PR #1 del repositorio
+La aplicación fue integrada en main mediante el PR #1 del repositorio
 https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban
-La documentación y las capturas se proponen en un segundo PR dependiente.
-Quedan pendientes la revisión, la fusión manual de ambos PR y la presentación
-del enlace al docente. Los tres commits funcionales se deben conservar mediante
-merge commit, sin squash. La verificación individual y la explicación técnica
+La documentación y las capturas se proponen en un segundo PR hacia main.
+Quedan pendientes la revisión y la fusión manual del segundo PR y la presentación
+del enlace al docente. El historial conserva los tres commits funcionales. La verificación individual y la explicación técnica
 siguen siendo responsabilidad del estudiante.
 
 FUENTE

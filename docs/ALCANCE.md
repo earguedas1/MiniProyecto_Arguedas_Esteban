@@ -35,6 +35,6 @@ Mantener pruebas fallidas y resolverlas. Cambios fuera de estos límites requier
 
 ## Entrega
 README explicativo, capturas reales de inicio/operación/error, ZIP e historial Git local
-con al menos tres commits significativos. La publicación se propone mediante PRs en el repositorio
-`earguedas1/MiniProyecto_Arguedas_Esteban`; su revisión y fusión manual quedan
-a cargo del estudiante. La copia local original conserva su propio historial.
+con al menos tres commits significativos. La aplicación está integrada en `main` del repositorio
+`earguedas1/MiniProyecto_Arguedas_Esteban` mediante el PR #1. La documentación y
+las capturas se proponen en un segundo PR, para revisión y fusión manual. La copia local original conserva su propio historial.

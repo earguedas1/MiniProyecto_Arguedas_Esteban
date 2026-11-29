@@ -60,8 +60,8 @@ QUÉ INCLUYE
 
 REVISIÓN Y ENTREGA DEL CURSO
 Repositorio: https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban
-La aplicación y la documentación se proponen en pull requests para revisión.
-Revisá primero el PR de la aplicación y luego el de documentación y capturas.
-Después de fusionarlos, entregá el enlace del repositorio y comprobá el acceso.
+La aplicación ya está integrada en main después de fusionar el PR #1.
+La documentación completa y las capturas se proponen en un segundo PR.
+Después de revisarlo y fusionarlo, entregá el enlace y comprobá el acceso.
 README.md explica las técnicas y el flujo del proyecto.
 El video es opcional y no está incluido.

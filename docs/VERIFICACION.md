@@ -67,10 +67,9 @@ un diálogo nativo. No se ejecutó una auditoría formal con axe ni lector de pa
 
 ## Publicación y revisión
 
-El código se publica mediante el PR #1 de
-`earguedas1/MiniProyecto_Arguedas_Esteban` y la documentación/capturas mediante
-un segundo PR dependiente. El proyecto permanece pendiente de fusión manual;
-la apertura de los PR no incorpora la aplicación a `main`.
+El código fue integrado en `main` mediante el PR #1 de
+`earguedas1/MiniProyecto_Arguedas_Esteban`. La documentación y las capturas se
+proponen en un segundo PR dirigido a `main`, pendiente de revisión y fusión manual.
 
 Se volvió a ejecutar `node --test` sobre la copia de publicación: 16 pruebas
 aprobadas. Las fuentes funcionales coinciden con la versión local validada;

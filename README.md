@@ -226,11 +226,11 @@ al agregar otro vehículo. No se necesita localStorage para el alcance solicitad
 
 Repositorio: [MiniProyecto_Arguedas_Esteban](https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban).
 
-El código se propone en el [PR de la aplicación](https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban/pull/1),
-con tres commits funcionales. La documentación completa y las capturas se proponen
-en un segundo PR desde `codex/documentacion-entrega` hacia `codex/selector-lavados`.
-Se deben revisar en ese orden y fusionar manualmente; mientras tanto `main` conserva
-solo la base mínima del repositorio. No se activó auto-merge.
+El [PR de la aplicación](https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban/pull/1)
+ya fue fusionado y sus tres commits funcionales están integrados en `main`.
+La documentación completa y las capturas se proponen en un segundo PR desde
+`codex/documentacion-entrega` hacia `main`, pendiente de revisión y fusión manual.
+No se activó auto-merge.
 
 El historial local original tiene los commits del desarrollo y las correcciones
 atribuidos a Codex. La publicación mediante la conexión de GitHub registra los
@@ -238,8 +238,7 @@ nuevos commits con la identidad de la cuenta conectada. El proyecto fue preparad
 con asistencia de Codex; revisá y comprendé el código y sus decisiones para tu
 explicación individual. No se afirma una autoría individual exclusiva.
 
-Para cumplir la entrega académica, conservá los commits funcionales al fusionar
-(con merge commit, sin squash), entregá el enlace real del repositorio y comprobá
+Para cumplir la entrega académica, conservá el historial funcional, entregá el enlace real del repositorio y comprobá
 que el docente tenga acceso. El nombre elegido por el estudiante es
 `MiniProyecto_Arguedas_Esteban`; la consigna sugiere, sin exigirlo,
 `S1_MiniProyectoJS_ApellidoNombre`.

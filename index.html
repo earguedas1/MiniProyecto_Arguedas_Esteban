@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111213">
+  <meta name="description" content="Compará los lavados de Elite Car Detailing y armá una cotización para tu vehículo.">
+  <title>Elegí tu lavado | Elite Car Detailing</title>
+  <link rel="icon" href="assets/img/elite.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#selector">Ir al selector de lavados</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Elite Car Detailing, inicio">
+      <span class="brand-mark" aria-hidden="true">E<span>.</span></span>
+      <span class="brand-name">ELITE<small>CAR DETAILING</small></span>
+    </a>
+    <span class="header-note">CUIDAMOS CADA DETALLE.</span>
+    <a class="header-link" href="#cotizacion">Mi cotización <span id="header-count">0</span></a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> LAVADOS ELITE</p>
+        <h1 id="page-title">Tu vehículo.<br><em>Su mejor versión.</em></h1>
+        <p class="intro-copy">Elegí el cuidado que necesita y armá tu cotización<br class="desktop-break"> en pocos pasos. Nosotros nos encargamos de los detalles.</p>
+      </div>
+      <div class="intro-aside" aria-hidden="true">
+        <svg viewBox="0 0 320 140"><path d="M20 91 36 69 86 61 121 24h93l44 43 36 12 9 24h-29m-53 0H101m-50 0H20V91m74-42 37-14h72l31 29H79m86-29v29M51 103a23 23 0 1 0 46 0 23 23 0 1 0-46 0m177 0a23 23 0 1 0 46 0 23 23 0 1 0-46 0"/><path class="speed-line" d="M7 36h63M1 51h43"/></svg>
+        <p>UN BUEN LAVADO.<br>UNA GRAN DIFERENCIA.</p>
+      </div>
+    </section>
+    <div id="load-status" class="load-status" role="status" aria-live="polite">Cargando las opciones de lavado…</div>
+    <button id="retry" class="button secondary" type="button" hidden>Volver a cargar catálogo</button>
+    <noscript><p class="message error">Activá JavaScript en tu navegador para usar el cotizador.</p></noscript>
+    <div class="workspace" id="app" hidden>
+      <form id="selector" class="selector" novalidate>
+        <section class="vehicle-section" aria-labelledby="vehicle-title">
+          <div class="section-heading"><h2 id="vehicle-title">¿Qué vehículo vamos a cuidar?</h2><span>Elegí una opción</span></div>
+          <fieldset class="vehicle-grid" id="vehicles"><legend class="sr-only">Tipo de vehículo</legend></fieldset>
+        </section>
+        <section class="wash-section" aria-labelledby="wash-title">
+          <div class="wash-toolbar">
+            <div><h2 id="wash-title">Encontrá tu lavado ideal</h2><p id="price-context">Precios para automóvil</p></div>
+            <div class="budget-control">
+              <label for="budget">Presupuesto máximo <span>(opcional)</span></label>
+              <div class="budget-input"><span aria-hidden="true">₡</span><input id="budget" type="number" min="0" step="1" inputmode="numeric" placeholder="Sin límite" aria-describedby="budget-help"></div>
+              <span id="budget-help" class="sr-only">Filtra el precio por vehículo, no el total de la cotización.</span>
+            </div>
+          </div>
+          <fieldset id="washes" class="wash-grid"><legend class="sr-only">Elegí un paquete de lavado</legend></fieldset>
+          <p id="no-results" class="no-results" hidden>No hay lavados dentro de ese presupuesto. Probá con un monto mayor o dejá el campo vacío.</p>
+          <p id="limit-status" class="message limit-notice" role="status" hidden></p>
+          <div class="selection-bar"><p id="selection-hint">Elegí un paquete para continuar.</p><button class="button primary" type="submit" id="add">Agregar a mi cotización <span aria-hidden="true">+</span></button></div>
+          <p id="selection-error" class="message error" role="alert" hidden></p>
+          <p id="selection-success" class="message success" role="status" hidden></p>
+        </section>
+      </form>
+      <aside class="quote-panel" id="cotizacion" aria-labelledby="quote-title">
+        <div class="quote-heading"><span class="eyebrow">A TU MEDIDA</span><h2 id="quote-title">Tu cotización</h2><p>El cuidado que elegiste, en un solo lugar.</p></div>
+        <div id="quote-empty" class="quote-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 9h30v47l-8-5-7 5-7-5-8 5V9Zm8 12h14M25 30h14M25 39h8"/></svg><p>Tu próximo lavado<br>empieza acá.</p><small>Agregá un vehículo y su paquete<br>para ver el resumen.</small></div>
+        <ul id="quote-items" class="quote-items" aria-label="Vehículos en la cotización"></ul>
+        <div class="quote-totals"><p><span>Vehículos</span><strong id="vehicle-count">0</strong></p><div class="total-row"><span>Total estimado</span><strong id="total">₡0</strong></div><p class="quote-note">Precios en colones costarricenses.</p></div>
+        <button class="button primary quote-submit" id="generate" type="button">Generar cotización</button>
+        <button class="text-button" id="reset" type="button" disabled>Vaciar cotización</button>
+        <p id="quote-error" class="message error" role="alert" hidden></p>
+        <p id="quote-status" class="sr-only" role="status" aria-live="polite"></p>
+        <p class="estimate-note">La cotización es informativa.<br>No confirma una reserva ni realiza un cobro.</p>
+      </aside>
+    </div>
+    <section class="bottom-note"><span aria-hidden="true">✦</span><p>El mismo cuidado en cada lavado.<br><strong>El nivel de detalle lo elegís vos.</strong></p><span class="bottom-label">ELITE CAR DETAILING</span></section>
+  </main>
+  <footer><span>Elite Car Detailing</span><span>Selector de lavados · Proyecto académico</span></footer>
+  <dialog id="result" aria-labelledby="result-title">
+    <div class="dialog-top"><span class="eyebrow">ELITE CAR DETAILING</span><button class="icon-button" id="close-result" type="button" aria-label="Cerrar cotización">×</button></div>
+    <p class="result-check" aria-hidden="true">✓</p><h2 id="result-title">Tu cotización está lista.</h2><p id="result-date"></p>
+    <ul id="result-items" class="quote-items"></ul><div class="total-row"><span>Total estimado</span><strong id="result-total"></strong></div>
+    <p class="estimate-note">Cotización informativa en colones. No confirma una reserva ni realiza un cobro.</p>
+    <button id="download" class="button primary" type="button">Descargar resumen</button>
+  </dialog>
+</body>
+</html>

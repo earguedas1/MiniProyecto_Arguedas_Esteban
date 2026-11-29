@@ -1,0 +1,67 @@
+ELITE CAR DETAILING - SELECTOR DE LAVADOS
+
+INSTRUCCIONES PARA macOS Y WINDOWS
+
+ANTES DE EMPEZAR
+Si recibiste el proyecto en un ZIP, extraé primero todo su contenido en una
+carpeta. La aplicación necesita un servidor HTTP local para cargar los módulos
+JavaScript y el catálogo de servicios.
+
+OPCIÓN 1: ABRIR CON PYTHON 3
+Requisito: tener Python 3 instalado.
+
+1. Abrí una terminal en la carpeta que contiene index.html y server.py:
+   - macOS: abrí Terminal y entrá en la carpeta del proyecto.
+   - Windows: abrí la carpeta en el Explorador de archivos y elegí
+     "Abrir en Terminal" con el botón derecho.
+
+2. Ejecutá el comando correspondiente:
+
+   macOS:
+   python3 server.py --open
+
+   Windows:
+   py -3 server.py --open
+
+   Si Windows no reconoce el comando "py", probá:
+   python server.py --open
+
+3. Se abrirá el navegador con la aplicación. Si no se abre automáticamente,
+   copiá en el navegador la dirección que aparece en la terminal.
+
+4. Dejá abierta la terminal mientras usás el selector.
+   Para detener el servidor, presioná Control + C en esa ventana.
+
+Atajo opcional para macOS: doble clic en "Abrir Elite.command".
+Ese lanzador es exclusivo de macOS; en Windows usá los comandos anteriores.
+
+OPCIÓN 2: ABRIR CON VISUAL STUDIO CODE
+Requisitos: Visual Studio Code y la extensión Live Server instalada.
+
+1. Abrí la carpeta completa del proyecto en Visual Studio Code.
+2. Hacé clic derecho en index.html y elegí "Open with Live Server".
+3. Usá el selector en el navegador que se abre.
+4. Al terminar, detené Live Server desde Visual Studio Code.
+
+Esta opción funciona tanto en macOS como en Windows y no requiere Python.
+
+IMPORTANTE
+- No abras index.html directamente con doble clic: necesita un servidor HTTP.
+- No se requiere Node.js ni npm para usar la aplicación.
+- No hay que instalar dependencias del proyecto ni compilarlo.
+
+QUÉ INCLUYE
+- Tres lavados y cuatro tipos de vehículo, con los precios del catálogo.
+- Filtro de presupuesto, cotización de hasta 2 vehículos y descarga de resumen.
+- Al llegar a 2 vehículos, las opciones se bloquean. Quitá uno o vaciá la
+  cotización para volver a agregar.
+- Código modular, README técnico, pruebas y capturas de pantalla.
+- Historial de Git local. El ZIP incluye una copia completa.
+
+REVISIÓN Y ENTREGA DEL CURSO
+Repositorio: https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban
+La aplicación y la documentación se proponen en pull requests para revisión.
+Revisá primero el PR de la aplicación y luego el de documentación y capturas.
+Después de fusionarlos, entregá el enlace del repositorio y comprobá el acceso.
+README.md explica las técnicas y el flujo del proyecto.
+El video es opcional y no está incluido.

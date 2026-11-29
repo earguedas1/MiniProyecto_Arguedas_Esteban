@@ -1,0 +1,174 @@
+REVISIÓN HISTÓRICA DE REQUISITOS - MINIPROYECTO JAVASCRIPT
+Elite Car Detailing - 28 de noviembre de 2026, Costa Rica
+
+ACTUALIZACIÓN DE PUBLICACIÓN
+Este informe recoge la auditoría local anterior a la publicación. Las menciones
+"PENDIENTE" sobre GitHub describen ese momento, no una ausencia actual de código.
+La aplicación se propuso en el PR #1 del repositorio
+https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban
+La documentación y las capturas se proponen en un segundo PR dependiente.
+Quedan pendientes la revisión, la fusión manual de ambos PR y la presentación
+del enlace al docente. Los tres commits funcionales se deben conservar mediante
+merge commit, sin squash. La verificación individual y la explicación técnica
+siguen siendo responsabilidad del estudiante.
+
+FUENTE
+Miniproyecto (evaluable).pdf, seis páginas, actividad con valor del 20%.
+Proyecto revisado: Entregable 1.
+Código funcional revisado: commit 2d3637f.
+
+RESULTADO
+Los requisitos técnicos comprobables están cubiertos. Las 16 pruebas pasan.
+La entrega NO se considera completa todavía: falta acreditar la publicación en
+GitHub y presentar un enlace real. Tampoco se puede certificar solo mediante
+archivos el carácter individual del trabajo ni la autonomía del estudiante.
+
+Estados: CUMPLE / PENDIENTE / OPCIONAL / VERIFICACIÓN DEL ESTUDIANTE.
+
+PÁGINA 1 - OBJETIVO Y CONSIGNA BASE
+[01 CUMPLE] Miniproyecto Frontend funcional con JavaScript avanzado.
+    Selector real de tres lavados, cuatro tipos de vehículo, presupuesto,
+    cotización, eliminación, límite de dos vehículos y descarga de resumen.
+[02 CUMPLE] Closure relevante: crearCotizador() en src/logic.js.
+    Conserva items y siguienteId privados; los métodos permiten usarlos.
+[03 CUMPLE] Asincronía con promesas y async/await: src/async.js y src/main.js.
+[04 CUMPLE] Funciones de orden superior: callbacks en map, filter y reduce;
+    lineaCotizacion(item, alQuitar) recibe una función para eliminar.
+[05 CUMPLE] Manejo de errores y validaciones: lógica y try/catch en main.js.
+[06 CUMPLE] Componentes funcionales reutilizados: lineaCotizacion() genera
+    líneas tanto en el panel editable como en el diálogo de solo lectura.
+    La lógica de negocio funciona sin depender del DOM.
+[07 CUMPLE] Organización modular con responsabilidades claras por archivo.
+[08 CUMPLE] Gestión de listas, validación, flujo de datos y API simulada.
+[09 CUMPLE] Explicación de las técnicas, flujo y estructura en README.md.
+[10 PENDIENTE] Subir código y documentación técnica a GitHub.
+    No hay remoto configurado en este repositorio ni enlace real documentado.
+    Las URLs con TU_USUARIO del README son ejemplos, no evidencia de publicación.
+
+PÁGINA 2 - TECNOLOGÍAS E INTERFAZ
+[11 CUMPLE] HTML5: index.html con doctype y estructura semántica.
+[12 CUMPLE] CSS3: assets/css/style.css, diseño adaptable y estados visuales.
+[13 CUMPLE] JavaScript ES6+ puro: módulos ES en src/; sin frameworks.
+[14 CUMPLE] No usa React, Vue, Angular, Svelte ni dependencias que resuelvan
+    automáticamente la asincronía o la validación. package.json no declara
+    dependencias de ejecución. Las pruebas usan Node.js estándar.
+[15 OPCIONAL] localStorage/sessionStorage: no se usan; no son obligatorios.
+[16 OPCIONAL, UTILIZADO] JSON para simular datos: data/lavados.json.
+[17 CUMPLE] Página principal index.html.
+[18 CUMPLE] Interactividad: radios, filtro, botones y listas de vehículos.
+[19 CUMPLE] Mensajes claros de éxito y error: avisos al agregar, errores de
+    selección/presupuesto/cotización, resultado y reintento de carga.
+
+PÁGINA 3 - TÉCNICAS AVANZADAS Y VERSIONES
+[20 CUMPLE] Al menos un closure relevante: crearCotizador(). Se comprueban
+    privacidad e independencia de instancias en tests/logic.test.js.
+[21 CUMPLE] map: transformación de lavados, creación de componentes y copias.
+[22 CUMPLE] filter: filtro por presupuesto y eliminación de líneas.
+[23 CUMPLE] reduce: total acumulado de la cotización.
+[24 CUMPLE] Promesa explícita y manejada: generarCotizacion() usa new Promise,
+    resolve/reject y demora simulada; main.js la espera y captura el rechazo.
+[25 CUMPLE] Funciones async con await: cargarCatalogo(), iniciar() y evento
+    del botón que genera la cotización.
+[26 CUMPLE] try/catch: carga inicial, filtro, agregar y generación de resumen.
+[27 CUMPLE] Validación de entradas: vehículo, paquete, presupuesto, catálogo,
+    importes y máximo de dos vehículos. El tercer vehículo no cambia el total.
+[28 CUMPLE] Errores visibles en la interfaz: evidencia en captura 03; pruebas
+    de red/HTTP/JSON y estados de error documentadas en VERIFICACION.md.
+[29 PENDIENTE] Proyecto subido a un repositorio GitHub con estructura clara.
+    El historial local por sí solo no acredita este requisito.
+[30 CUMPLE] Mínimo tres commits significativos y descriptivos.
+    Había nueve commits al iniciar esta revisión; se conserva el historial real.
+[31 SUGERIDO] Nombre S1_MiniProyectoJS_ApellidoNombre.
+    El proyecto usa S1_MiniProyectoJS_EliteCarDetailing. El PDF dice idealmente;
+    no es una restricción obligatoria. Conviene usar el nombre sugerido al
+    crear el repositorio y nombrar el ZIP para la entrega final.
+[32 VERIFICACIÓN DEL ESTUDIANTE] Desarrollo individual.
+    Los archivos no prueban por sí solos este requisito. La asistencia de Codex
+    está documentada y sus commits están atribuidos a Codex; no se afirma una
+    autoría individual exclusiva ni se modifica el historial para aparentarla.
+
+PÁGINA 4 - ESTRUCTURA Y ENTREGABLES
+[33 CUMPLE] Archivos requeridos presentes:
+    index.html
+    README.md
+    assets/css/style.css
+    assets/img/elite.svg
+    src/main.js
+    src/ui.js
+    src/logic.js
+    src/async.js
+[34 OPCIONAL] src/utils.js: no se necesita para esta implementación.
+[35 CUMPLE] Modularización: main coordina; ui crea DOM; logic administra
+    reglas y estado; async realiza operaciones asíncronas; JSON contiene datos.
+[36 PENDIENTE] Enlace al repositorio GitHub para presentar en la entrega.
+[37 CUMPLE] ZIP completo, íntegro y coincidente con la carpeta del proyecto.
+    Se verificaron sus entradas contra los archivos locales y la integridad
+    del comprimido. También se incluye el historial Git local.
+[38 SUGERIDO] Nombre del ZIP con ApellidoNombre: recomendación, no obligación.
+
+PÁGINA 5 - README Y EVIDENCIAS
+[39 CUMPLE] README: descripción general del proyecto.
+[40 CUMPLE] README: problema que resuelve.
+[41 CUMPLE] README: instrucciones para ejecutar.
+    Se unificaron las instrucciones de macOS y Windows con LEEME PRIMERO.txt.
+    Windows está documentado, pero no se ejecutó en una máquina Windows durante
+    esta revisión. Se probó el servidor y la aplicación en macOS/Chrome.
+[42 CUMPLE] README: estructura del proyecto.
+[43 CUMPLE] README: ubicación y explicación del closure.
+[44 CUMPLE] README: funciones de orden superior y map/filter/reduce.
+[45 CUMPLE] README: promesas, async/await y API simulada.
+[46 CUMPLE] README: validaciones y manejo de errores.
+[47 CUMPLE] Al menos tres capturas con los casos requeridos. Hay nueve:
+    01-interfaz-principal.png: pantalla inicial.
+    02-cotizacion-varios-vehiculos.png: operación con dos vehículos y total.
+    03-manejo-de-errores.png: agregar sin elegir lavado.
+    04-cotizacion-generada.png: diálogo de resultado.
+    05-limite-dos-vehiculos.png: bloqueo del selector al completar el cupo.
+    Cuatro capturas responsive: 320, 768, 1024 y 1440 px.
+    Se inspeccionaron visualmente las tres capturas obligatorias.
+[48 OPCIONAL] Video de demostración: no se creó; no impide cumplir los
+    entregables obligatorios. Si se hace, el PDF sugiere entre 3 y 7 minutos.
+
+PÁGINA 6 - ORIGINALIDAD, REFLEXIÓN Y RÚBRICA
+[49 VERIFICACIÓN DEL ESTUDIANTE] Originalidad del desarrollo.
+    La solución se adapta al catálogo real del negocio. No se puede certificar
+    mediante esta revisión una originalidad absoluta ni reemplazar la valoración
+    del docente. La asistencia utilizada está declarada en README.md.
+[50 CUMPLE EN LOS ARCHIVOS] Enfoque en técnicas avanzadas, modularización y
+    documentación técnica. El uso completo de GitHub sigue pendiente.
+[51 CUMPLE EN LOS ARCHIVOS] Justificación de decisiones: sección Decisiones
+    y reflexión técnica del README, ALCANCE.md y VERIFICACION.md.
+    La autonomía técnica se acredita también al explicar y defender el código;
+    esa parte depende del estudiante y de la evaluación del docente.
+
+LECTURA DE LOS CINCO CRITERIOS DE LA RÚBRICA
+- Técnicas avanzadas: evidencia funcional y explicada; 16 pruebas aprobadas.
+- GitHub y versiones: historial local cumple; publicación/enlace pendientes.
+- Modularización: estructura exigida presente y funciones reutilizadas.
+- Documentación y presentación: README completo y capturas presentes.
+- Reflexión y autonomía: decisiones documentadas; defensa individual por acreditar.
+No se asigna una nota ni se garantiza el nivel 3: eso corresponde al docente.
+
+COMPROBACIONES EJECUTADAS EN ESTA REVISIÓN
+- Lectura completa del texto de las seis páginas del PDF.
+- Inspección del código, módulos, README, instrucciones e historial.
+- node --test: 16 aprobadas, 0 fallidas y 0 omitidas.
+- Comprobación de los archivos requeridos, nueve capturas e integridad del ZIP.
+- Comprobación de que los archivos del ZIP coinciden con la carpeta actual.
+- Inspección visual de las capturas principal, operación y error.
+- No se repitió el recorrido en Chrome: el código funcional no cambió desde
+  la prueba completa del límite de dos realizada previamente; la evidencia
+  y su alcance se conservan en docs/VERIFICACION.md.
+
+PENDIENTES REALES PARA ENTREGAR
+1. Publicar código, README y capturas en GitHub conservando el historial.
+2. Entregar el enlace real y comprobar que el docente pueda acceder.
+3. Revisar el código y preparar la explicación individual de las decisiones.
+
+MEJORAS RECOMENDADAS, NO OBLIGATORIAS
+- Personalizar repositorio y ZIP como S1_MiniProyectoJS_ApellidoNombre.
+- Grabar el video opcional de 3 a 7 minutos.
+
+CAMBIOS REALIZADOS POR ESTA AUDITORÍA
+Solo documentación: README unificado para macOS y Windows y este informe.
+Se renovó el ZIP. No se cambiaron reglas de negocio ni comportamiento de la app.

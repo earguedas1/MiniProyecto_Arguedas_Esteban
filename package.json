@@ -1,0 +1,8 @@
+{
+  "name": "elite-selector-lavados",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Selector y cotizador de lavados de Elite Car Detailing, con JavaScript puro.",
+  "scripts": { "test": "node --test", "start": "python3 server.py" }
+}

@@ -1,9 +1,11 @@
 import { crearApi } from './api.js';
 import { parsearSimbolos, transformarSnapshots, filtrarCotizaciones, combinarFiltros, transformarBarras } from './utils.js';
 import { snapshotsDemo, barrasDemo } from './demo.js';
-import { porId, aviso, estadoTexto, conexion, tabla, detalle, limpiarHistorial, historial } from './ui.js';
+import { porId, aviso, estadoTexto, conexion, tabla, detalle, limpiarHistorial, historial, seleccionarEnTabla } from './ui.js';
+import { crearConsultaHistorial } from './historial.js';
 import { iniciarOrdenes } from './ordenes.js';
 const api = crearApi();
+const consultaHistorial = crearConsultaHistorial(api.historial);
 const estado = {
   modo: 'disconnected',
   datos: [],
@@ -37,6 +39,7 @@ function pintarTabla() {
   tabla(filtrarCotizaciones(estado.datos, filtros), estado.datos, estado.seleccion?.simbolo, fila => seleccionar(fila, true));
 }
 function vaciarVista() {
+  consultaHistorial.invalidar();
   versionConsulta++;
   versionHistorial++;
   estado.datos = [];
@@ -54,7 +57,7 @@ async function seleccionar(fila, desdeTabla = false) {
     ...fila
   };
   detalle(fila);
-  pintarTabla();
+  seleccionarEnTabla(fila.simbolo);
   controles();
   if (desdeTabla) porId('quotes-body').querySelector(`[data-symbol="${fila.simbolo}"]`)?.focus({
     preventScroll: true
@@ -69,7 +72,7 @@ async function cargarHistorial() {
   limpiarHistorial('Cargando cierres diarios…');
   estadoTexto('history-status', 'Consultando historial…');
   try {
-    const bruto = modo === 'demo' ? barrasDemo(simbolo) : await api.historial(simbolo, Number(porId('history-days').value));
+    const bruto = modo === 'demo' ? barrasDemo(simbolo) : await consultaHistorial.obtener(simbolo, Number(porId('history-days').value));
     if (version !== versionHistorial || modo !== estado.modo) return;
     const barras = transformarBarras(bruto);
     historial(barras, simbolo);
@@ -104,6 +107,7 @@ async function consultar() {
       ...d,
       fuente: 'Ejemplo ficticio'
     })) : datos;
+    pintarTabla();
     const anterior = estado.seleccion?.simbolo;
     const elegida = estado.datos.find(d => d.simbolo === anterior) ?? estado.datos[0];
     const faltan = simbolos.length - estado.datos.length;

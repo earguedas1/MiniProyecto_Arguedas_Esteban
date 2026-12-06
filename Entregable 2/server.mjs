@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import { crearSesionPaper, ErrorOperacion } from './server/alpaca.js';
 import { ErrorEntrada } from './src/utils.js';
 const raiz = dirname(fileURLToPath(import.meta.url));
-const estaticos = new Map([['/', ['index.html', 'text/html']], ['/index.html', ['index.html', 'text/html']], ['/assets/css/style.css', ['assets/css/style.css', 'text/css']], ['/assets/img/mark.svg', ['assets/img/mark.svg', 'image/svg+xml']], ...['main', 'api', 'ui', 'utils', 'demo', 'ordenes'].map(n => [`/src/${n}.js`, [`src/${n}.js`, 'text/javascript']])]);
+const estaticos = new Map([['/', ['index.html', 'text/html']], ['/index.html', ['index.html', 'text/html']], ['/assets/css/style.css', ['assets/css/style.css', 'text/css']], ['/assets/img/mark.svg', ['assets/img/mark.svg', 'image/svg+xml']], ...['main', 'api', 'ui', 'utils', 'demo', 'ordenes', 'historial'].map(n => [`/src/${n}.js`, [`src/${n}.js`, 'text/javascript']])]);
 function camposExactos(objeto, campos) {
   if (!objeto || Array.isArray(objeto) || typeof objeto !== 'object' || Object.keys(objeto).length !== campos.length || campos.some(c => typeof objeto[c] !== 'string')) {
     throw new ErrorOperacion('La solicitud contiene campos inválidos.');

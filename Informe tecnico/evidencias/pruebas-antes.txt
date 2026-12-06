@@ -1,0 +1,48 @@
+✔ rechaza claves y entradas inválidas antes de contactar Alpaca (2.785295ms)
+✔ solo conecta con Paper y no devuelve claves ni identificadores de cuenta (28.359613ms)
+✔ snapshots usan feed IEX, símbolos validados y host fijo de datos (1.205113ms)
+✔ preparar revisa el activo, no envía compras y confirmar no duplica bajo concurrencia (3.72279ms)
+✔ una cuenta/activo bloqueados y cantidades alteradas no producen órdenes (1.416113ms)
+✔ cambiar de conexión invalida la intención preparada (0.851717ms)
+✔ resultado incierto conserva el ID y nunca repite el POST (0.97127ms)
+✔ consulta por client_order_id y un 404 se mantiene como resultado desconocido (0.7495ms)
+✔ JSON inválido, HTTP y excepciones de red son errores legibles sin secretos (0.762258ms)
+✔ el historial limita el período y valida barras vacías/inesperadas (2.702111ms)
+✔ una respuesta de orden que no coincide con lo revisado no se presenta como confirmación (0.787701ms)
+✔ una intención vencida no se envía a Alpaca (0.739052ms)
+✔ bloquea nuevas intenciones entre pestañas hasta conciliar una respuesta incierta, incluso tras reconectar (1.580364ms)
+✔ la conciliación comprueba también el símbolo y cantidad de la intención original (0.770091ms)
+✔ conciliar una intención preparada cancela atómicamente una compra que nunca fue enviada (0.651351ms)
+✔ envía credenciales por POST al puente local y usa token sin ponerlas en la URL (37.390061ms)
+✔ confirmar solo envía el ID de una intención ya revisada (1.455834ms)
+✔ HTTP y respuestas inválidas producen errores y conservan resultado incierto (1.609612ms)
+✔ el servidor protege APIs y secretos, sirve solo archivos permitidos y no admite otros orígenes (73.411562ms)
+✔ normaliza símbolos sin repetidos, máximo ocho (2.658637ms)
+✔ transforma snapshots y calcula variación sin mutar el JSON original (0.867691ms)
+✔ rechaza vacío/esquema inesperado sin inventar precios (0.303062ms)
+✔ volumen cero válido y cambio desconocido sin cierre anterior (0.185123ms)
+✔ filtra, ordena y resume de forma pura (0.594842ms)
+✔ valida barras, fecha, orden cronológico y valores finitos (0.519191ms)
+✔ crea exclusivamente buy market day con enteros e ID estable (0.555336ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.850411
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------------------------------------------
+ℹ file        | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------------------------------------------
+ℹ server.mjs  |  71.74 |    72.46 |   75.00 | 84-86 104-106 112-114 116-118 120-122 124-126 128-130 132-134 148-149 159-184
+ℹ server      |        |          |         | 
+ℹ  alpaca.js  |  97.20 |    81.51 |   96.88 | 215-217 281-286
+ℹ src         |        |          |         | 
+ℹ  api.js     |  96.61 |    95.83 |   50.00 | 51-52
+ℹ  utils.js   |  90.18 |    93.42 |   79.17 | 47-51 103-105 109-111
+ℹ --------------------------------------------------------------------------------------------------------------------------
+ℹ all files   |  89.05 |    83.68 |   81.71 | 
+ℹ --------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

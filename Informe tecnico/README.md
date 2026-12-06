@@ -5,6 +5,8 @@ Fecha de entrega: 6 de diciembre de 2026.
 
 ## Acceso
 
+PR para revisión y aprobación: https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban/pull/4
+
 - Repositorio: https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban
 - Estado antes: https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban/commit/a37becd7caaa9d5356fb38ae0a110cf356ab271b
 - Comparación: https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban/compare/a37becd7caaa9d5356fb38ae0a110cf356ab271b...codex/informe-tecnico-optimizacion

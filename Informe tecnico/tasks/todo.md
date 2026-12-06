@@ -6,4 +6,4 @@
 - [x] Pruebas finales, cobertura y revisión.
 - [x] Despliegue público verificado.
 - [x] Informe Word renderizado y revisado.
-- [ ] PR y entrega local/ZIP verificados.
+- [x] PR y entrega local/ZIP verificados.

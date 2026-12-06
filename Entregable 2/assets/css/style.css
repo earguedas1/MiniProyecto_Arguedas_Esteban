@@ -1,4 +1,4 @@
-:root { --ink:#152938; --nav:#102433; --bg:#f2f5f6; --paper:#fff; --muted:#5e6e79; --line:#dce4e8; --accent:#087e67; --accent-soft:#e8f5ef; --negative:#a43e42; --error-bg:#fff0ef; --focus:#087e67; --radius:10px; font-family:Arial,Helvetica,sans-serif; font-size:16px; color:var(--ink); background:var(--bg); font-synthesis:none; }
+:root { --ink:#152938; --nav:#102433; --bg:#f2f5f6; --paper:#fff; --muted:#5e6e79; --line:#dce4e8; --accent:#066b57; --accent-soft:#e8f5ef; --negative:#a43e42; --error-bg:#fff0ef; --focus:#087e67; --radius:10px; font-family:Arial,Helvetica,sans-serif; font-size:16px; color:var(--ink); background:var(--bg); font-synthesis:none; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:1.5rem; }
 body { margin:0; }

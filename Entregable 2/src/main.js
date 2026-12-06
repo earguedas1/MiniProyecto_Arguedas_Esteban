@@ -89,8 +89,11 @@ async function consultar() {
   let simbolos;
   try {
     simbolos = parsearSimbolos(porId('symbols').value);
+    porId('symbols').setAttribute('aria-invalid', 'false');
   } catch (error) {
+    porId('symbols').setAttribute('aria-invalid', 'true');
     estadoTexto('quotes-status', error.message, true);
+    porId('symbols').focus();
     return;
   }
   const version = ++versionConsulta,

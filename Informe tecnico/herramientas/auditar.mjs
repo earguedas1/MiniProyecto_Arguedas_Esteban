@@ -80,6 +80,15 @@ try {
   const ms=resumen.muestras.map(m=>m.ms).sort((a,b)=>a-b);
   resumen.medianaMs=ms[3];resumen.minMs=ms[0];resumen.maxMs=ms.at(-1);
   assert.equal(resumen.consola.length,0);
+  if(process.env.PAPER_STRICT==='1') {
+    assert.ok(resumen.muestras.every(m=>m.solicitudes<=1),'La repetición de selección debe reutilizar el historial');
+    assert.ok(resumen.muestras.every(m=>m.filasEliminadas===0),'La selección debe conservar las filas existentes');
+    assert.equal(resumen.axe.violations.length,0,'No debe haber infracciones axe WCAG A/AA');
+    assert.equal(resumen.filtros.contadorLive,'status','Los filtros deben anunciar el recuento');
+    assert.equal(resumen.errorCampo.invalid,'true','El error debe asociarse al campo');
+    assert.match(resumen.errorCampo.descripcion,/quotes-status/);
+    assert.ok(resumen.focoDevuelto && resumen.zoom200 && resumen.anchos.every(a=>a.sinDesborde));
+  }
   await mkdir(dirname(salida),{recursive:true});await writeFile(salida,JSON.stringify(resumen,null,2));
   console.log(JSON.stringify({...resumen,axe:{version:resumen.axe.version,violations:resumen.axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)})),passes:resumen.axe.passes}}));
 } finally {await browser.close();await new Promise(r=>server.close(r));}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="paper-token" content="__SESSION_TOKEN__">
+  <meta name="description" content="Panel académico de consulta de acciones y ETF con Alpaca Paper Trading.">
+  <title>Paper Desk · Mercado y compras simuladas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mercado">Ir al mercado</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Paper Desk, inicio"><span class="brand-icon" aria-hidden="true">P<span>.</span></span><span>PAPER DESK<small>Tu espacio de mercado</small></span></a>
+    <nav aria-label="Secciones"><a href="#mercado">Mercado</a><a href="#orden">Comprar</a></nav>
+    <div class="header-actions"><span class="environment">SOLO PAPER</span><button id="connection-button" class="button dark" type="button">Conectar Alpaca</button></div>
+  </header>
+  <main>
+    <section class="page-heading"><div><p class="eyebrow">MERCADO / ACCIONES Y ETF</p><h1>El mercado, a tu alcance.</h1><p>Consultá, compará y practicá con tu cuenta Paper de Alpaca.</p></div><span class="academic-tag">Entregable 2 · Consumo de APIs</span></section>
+    <section class="connection-banner" aria-label="Conexión de datos"><div><strong id="connection-title">Conectá tu cuenta Paper</strong><p id="connection-description">Consultá datos de Alpaca. Las claves se conservan solo mientras el servidor está abierto.</p></div><button id="demo-button" class="button secondary" type="button">Ver demostración</button><button id="disconnect-button" class="text-button" type="button" hidden>Desconectar</button></section>
+    <div id="demo-notice" class="notice demo-notice" role="status" hidden><strong>DEMO · Datos ficticios de ejemplo.</strong> No hay conexión a Alpaca y no se pueden enviar órdenes.</div>
+    <div id="global-error" class="notice error" role="alert" hidden></div>
+    <div id="pending-notice" class="notice pending-notice" role="status" hidden><div><strong>Hay una orden con resultado pendiente de verificar.</strong><p>Para evitar duplicados, las compras están bloqueadas hasta consultar su estado en la misma cuenta Paper.</p></div><button id="check-pending" class="button secondary" type="button">Consultar estado</button></div>
+    <noscript><p class="notice error">Activá JavaScript para usar la aplicación.</p></noscript>
+    <section class="workspace" id="mercado" aria-label="Panel de mercado">
+      <div class="market-column">
+        <section class="panel watchlist" aria-labelledby="watch-title"><div class="panel-heading"><div><p class="eyebrow">TU LISTA DE SEGUIMIENTO</p><h2 id="watch-title">¿Qué querés consultar?</h2></div><span class="small-label">Hasta 8 símbolos</span></div>
+          <form id="symbols-form" novalidate><label for="symbols" class="sr-only">Símbolos separados por comas</label><div class="symbols-entry"><input id="symbols" type="text" value="AAPL, MSFT, NVDA, SPY" maxlength="120" autocomplete="off" spellcheck="false" aria-describedby="symbols-help"><button id="load-quotes" class="button primary" type="submit" disabled>Consultar mercado</button></div><p id="symbols-help" class="help">Lista inicial de ejemplo. Podés cambiarla por acciones o ETF de Estados Unidos.</p></form>
+        </section>
+        <div class="stats" aria-label="Resumen de la lista"><div><span>En seguimiento</span><strong id="stat-total">—</strong><small>símbolos con datos</small></div><div><span>Al alza</span><strong id="stat-up" class="positive">—</strong><small>frente al cierre anterior</small></div><div><span>A la baja</span><strong id="stat-down" class="negative">—</strong><small>frente al cierre anterior</small></div></div>
+        <section class="panel quotes-panel" id="quotes-panel" aria-labelledby="quotes-title"><div class="panel-heading"><div><h2 id="quotes-title">Cotizaciones</h2><p id="data-source" class="help">Sin datos cargados</p></div><span id="visible-count" class="small-label">0 símbolos</span></div>
+          <div class="filters"><div><label for="search">Buscar en la lista</label><input id="search" type="search" placeholder="Símbolo" maxlength="20"></div><div><label for="trend">Movimiento</label><select id="trend"><option value="todas">Todos</option><option value="suben">Al alza</option><option value="bajan">A la baja</option></select></div><div><label for="sort">Ordenar por</label><select id="sort"><option value="simbolo">Símbolo</option><option value="precio">Mayor precio</option><option value="variacion">Mayor variación</option></select></div></div>
+          <p id="quotes-status" class="inline-status" role="status" aria-live="polite"></p>
+          <div id="quotes-empty" class="empty-state"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M8 48h64M15 40V26m16 14V14m17 26V22m17 18V6M10 20l22-12 16 8 20-12"/></svg><h3>Tu lista empieza con una consulta.</h3><p>Conectá Alpaca Paper y cargá los símbolos.<br>También podés explorar la demostración.</p></div>
+          <div id="table-wrap" class="table-wrap" tabindex="0" aria-label="Tabla de cotizaciones, desplazable horizontalmente" hidden><table><caption class="sr-only">Precios y variaciones de la lista de seguimiento</caption><thead><tr><th scope="col">Símbolo</th><th scope="col" class="numeric">Precio USD</th><th scope="col" class="numeric">Variación</th><th scope="col" class="numeric">Volumen diario</th><th scope="col">Detalle</th></tr></thead><tbody id="quotes-body"></tbody></table></div>
+          <p id="table-note" class="table-note">La hora y la fuente de cada precio se muestran al elegir un símbolo. Los datos pueden no ser recientes cuando el mercado está cerrado.</p>
+        </section>
+      </div>
+      <aside class="detail-column" aria-label="Detalle y orden de compra">
+        <section class="panel detail-panel"><div class="detail-heading"><p class="eyebrow">DETALLE DEL SÍMBOLO</p><span id="selected-source" class="small-label">Sin selección</span></div><h2 id="selected-symbol">Elegí un símbolo</h2><p id="selected-price" class="selected-price">—</p><p id="selected-change" class="change-label">Verás acá el precio y su historial.</p><p id="selected-time" class="help">Hora local de Costa Rica</p>
+          <div class="history-toolbar"><h3>Historial de cierre</h3><label class="sr-only" for="history-days">Período del historial</label><select id="history-days"><option value="30">30 días</option><option value="90">90 días</option></select></div>
+          <p id="history-status" class="inline-status" role="status"></p><div id="history-chart" class="history-chart"><p class="chart-placeholder">Seleccioná una fila para consultar el historial.</p></div><div class="history-range"><span id="history-start">—</span><span id="history-end">—</span></div>
+          <details id="history-details" hidden><summary>Ver valores del historial</summary><div class="history-table-wrap"><table><caption class="sr-only">Cierres diarios, fechas del mercado de Nueva York</caption><thead><tr><th>Fecha</th><th>Cierre USD</th></tr></thead><tbody id="history-body"></tbody></table></div></details>
+        </section>
+        <section class="panel order-panel" id="orden" aria-labelledby="order-title"><div class="panel-heading"><h2 id="order-title">Comprar en Paper</h2><span class="paper-badge">SIMULADO</span></div><p class="help">Acciones enteras · Orden de mercado · Vigencia DAY</p><form id="order-form" novalidate><label for="order-symbol">Símbolo seleccionado</label><input id="order-symbol" type="text" readonly placeholder="Elegí una fila"><label for="quantity">Cantidad de acciones</label><input id="quantity" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric"><div class="estimated"><span>Importe estimado</span><strong id="order-estimate">—</strong></div><p class="help">Según el último dato. El precio final puede variar; una orden recibida no equivale a una orden ejecutada.</p><button id="review-order" class="button primary wide" type="submit" disabled>Revisar compra Paper</button></form><p id="order-help" class="help">Conectá una cuenta Paper y seleccioná un símbolo para habilitar el formulario.</p><div id="order-result" class="notice success" role="status" hidden></div><p id="order-error" class="notice error" role="alert" hidden></p></section>
+      </aside>
+    </section>
+    <section class="method-note"><span aria-hidden="true">i</span><p><strong>Datos para consultar. Un entorno para practicar.</strong> Paper Desk usa Alpaca Paper Trading. Las órdenes se simulan y no usan dinero real. El feed IEX no representa todas las operaciones del mercado estadounidense.</p></section>
+  </main>
+  <footer><span>Paper Desk · Proyecto académico</span><span>JavaScript puro · Datos de Alpaca</span></footer>
+  <dialog id="connect-dialog" aria-labelledby="connect-title"><form id="connect-form" novalidate><div class="dialog-header"><span class="eyebrow">CONEXIÓN LOCAL</span><button id="close-connect" class="icon-button" type="button" aria-label="Cerrar conexión">×</button></div><h2 id="connect-title">Conectá Alpaca Paper.</h2><p class="dialog-description">Usá las claves de API de tu cuenta Paper. Se envían únicamente al servidor local y a Alpaca; no se guardan en archivos ni en el navegador.</p><label for="api-key">API Key de Paper</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" maxlength="256" required><label for="api-secret">Secret Key de Paper</label><input id="api-secret" type="password" autocomplete="off" spellcheck="false" maxlength="256" required><p id="connect-error" class="notice error" role="alert" hidden></p><button id="connect-submit" class="button primary wide" type="submit">Conectar cuenta Paper</button><p class="help">No compartás las claves por chat ni las agregués al repositorio.</p></form></dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title"><div class="dialog-header"><span class="eyebrow">CONFIRMACIÓN DE ORDEN</span><button id="close-review" class="icon-button" type="button" aria-label="Cancelar revisión de orden">×</button></div><h2 id="review-title">Revisá tu compra Paper.</h2><div id="review-summary"></div><p class="dialog-description">Es una orden de mercado simulada. Alpaca determinará el precio de ejecución; fuera del horario de mercado puede quedar pendiente.</p><p id="confirm-error" class="notice error" role="alert" hidden></p><button id="confirm-order" class="button primary wide" type="button">Confirmar compra Paper</button><button id="cancel-order" class="text-button" type="button">Volver sin enviar</button></dialog>
+</body>
+</html>

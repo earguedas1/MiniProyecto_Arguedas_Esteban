@@ -1,0 +1,12 @@
+{
+  "plataforma": "ChatGPT Sites, salida estática",
+  "acceso": "public",
+  "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site",
+  "siteId": "appgprj_6b14eedd8f0081919c76eedd37c63d21",
+  "versionId": "appgprj_6b14eedd8f0081919c76eedd37c63d21~appgver_4808b4a183ec8191a5a85a9e27a1c264",
+  "sourceCommit": "905a71ef9535dc3ad688eb5651369351a37c1a48",
+  "estado": "succeeded",
+  "fechaLocal": "2026-12-05",
+  "alcance": "Datos ficticios, filtros e historial. Sin conexión ni órdenes.",
+  "rollback": "Volver a desplegar la versión guardada anterior appgver_9651783d2fcc8191b1b0bc33984d732f o reconstruir el commit público anterior ae1c7c383d7bb516f94e647e069a95c2174e98ba."
+}

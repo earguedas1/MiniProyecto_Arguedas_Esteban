@@ -1,6 +1,15 @@
 {
-  "name": "s2-alpaca-paper-desk", "version": "1.0.0", "private": true,
-  "type": "module", "engines": {"node": ">=22"},
+  "name": "s2-alpaca-paper-desk",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "description": "Consumo y transformación de datos de Alpaca con JavaScript puro y órdenes Paper.",
-  "scripts": {"start": "node server.mjs", "test": "node --test"}
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build:public": "node scripts/build-public.mjs"
+  }
 }

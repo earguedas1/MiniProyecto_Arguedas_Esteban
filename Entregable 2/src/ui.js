@@ -59,6 +59,15 @@ export function tabla(filas, todas, seleccionado, alElegir) {
   porId('quotes-empty').querySelector('h3').textContent = todas.length ? 'No hay símbolos con esos filtros.' : 'Tu lista empieza con una consulta.';
   porId('quotes-empty').querySelector('p').textContent = todas.length ? 'Probá otro símbolo o mostrá todos los movimientos.' : 'Conectá Alpaca Paper y cargá los símbolos. También podés explorar la demostración.';
 }
+// La selección actualiza los nodos existentes: conserva foco y evita rehacer filas.
+export function seleccionarEnTabla(simbolo) {
+  for (const boton of porId('quotes-body').querySelectorAll('[data-symbol]')) {
+    const elegido = boton.dataset.symbol === simbolo;
+    boton.closest('tr').classList.toggle('selected-row', elegido);
+    boton.textContent = elegido ? 'Elegido' : 'Ver';
+    boton.setAttribute('aria-pressed', String(elegido));
+  }
+}
 export function detalle(fila) {
   porId('selected-symbol').textContent = fila?.simbolo ?? 'Elegí un símbolo';
   porId('selected-price').textContent = fila ? moneda(fila.precio) : '—';

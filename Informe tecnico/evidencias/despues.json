@@ -1,0 +1,275 @@
+{
+  "fecha": "2026-12-05",
+  "escenario": "Chrome, 1440x1100, 4 símbolos, red de historial controlada de 80 ms, sin throttling CPU",
+  "chrome": "158.0.8127.108",
+  "node": "v24.22.3",
+  "muestras": [
+    {
+      "ms": 319.36,
+      "solicitudes": 1,
+      "filasEliminadas": 0
+    },
+    {
+      "ms": 307.18,
+      "solicitudes": 1,
+      "filasEliminadas": 0
+    },
+    {
+      "ms": 281.17,
+      "solicitudes": 1,
+      "filasEliminadas": 0
+    },
+    {
+      "ms": 269.48,
+      "solicitudes": 1,
+      "filasEliminadas": 0
+    },
+    {
+      "ms": 257.08,
+      "solicitudes": 1,
+      "filasEliminadas": 0
+    },
+    {
+      "ms": 282.4,
+      "solicitudes": 1,
+      "filasEliminadas": 0
+    },
+    {
+      "ms": 266.45,
+      "solicitudes": 1,
+      "filasEliminadas": 0
+    }
+  ],
+  "consola": [],
+  "axe": {
+    "version": "4.11.0",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure ARIA attributes are not prohibited for an element's role",
+        "help": "Elements must only use permitted ARIA attributes",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/aria-prohibited-attr?application=axeAPI",
+        "nodes": [
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": {
+                  "role": null,
+                  "nodeName": "div",
+                  "messageKey": "noRoleSingular",
+                  "prohibited": [
+                    "aria-label"
+                  ]
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "aria-label attribute is not well supported on a div with no valid role attribute."
+              }
+            ],
+            "impact": "serious",
+            "html": "<div class=\"stats\" aria-label=\"Resumen de la lista\">",
+            "target": [
+              ".stats"
+            ],
+            "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": {
+                  "role": null,
+                  "nodeName": "div",
+                  "messageKey": "noRoleSingular",
+                  "prohibited": [
+                    "aria-label"
+                  ]
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "aria-label attribute is not well supported on a div with no valid role attribute."
+              }
+            ],
+            "impact": "serious",
+            "html": "<div id=\"table-wrap\" class=\"table-wrap\" tabindex=\"0\" aria-label=\"Tabla de cotizaciones, desplazable horizontalmente\">",
+            "target": [
+              "#table-wrap"
+            ],
+            "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on a div with no valid role attribute."
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=axeAPI",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"trend\"><option value=\"todas\">Todos</option><option value=\"suben\">Al alza</option><option value=\"bajan\">A la baja</option></select>",
+                    "target": [
+                      "#trend"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<select id=\"trend\"><option value=\"todas\">Todos</option><option value=\"suben\">Al alza</option><option value=\"bajan\">A la baja</option></select>",
+            "target": [
+              "#trend"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"sort\"><option value=\"simbolo\">Símbolo</option><option value=\"precio\">Mayor precio</option><option value=\"variacion\">Mayor variación</option></select>",
+                    "target": [
+                      "#sort"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<select id=\"sort\"><option value=\"simbolo\">Símbolo</option><option value=\"precio\">Mayor precio</option><option value=\"variacion\">Mayor variación</option></select>",
+            "target": [
+              "#sort"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<select id=\"history-days\"><option value=\"30\">30 días</option><option value=\"90\">90 días</option></select>",
+                    "target": [
+                      "#history-days"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element's background color could not be determined due to a background image"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<select id=\"history-days\"><option value=\"30\">30 días</option><option value=\"90\">90 días</option></select>",
+            "target": [
+              "#history-days"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+          }
+        ]
+      }
+    ],
+    "passes": 29
+  },
+  "dialogo": true,
+  "focoDevuelto": true,
+  "filtros": {
+    "vacioVisible": true,
+    "contadorLive": "status"
+  },
+  "errorCampo": {
+    "invalid": "true",
+    "descripcion": "symbols-help quotes-status",
+    "mensaje": "Usá hasta ocho símbolos de acciones o ETF, por ejemplo AAPL, MSFT, SPY."
+  },
+  "anchos": [
+    {
+      "ancho": 320,
+      "sinDesborde": true
+    },
+    {
+      "ancho": 390,
+      "sinDesborde": true
+    },
+    {
+      "ancho": 768,
+      "sinDesborde": true
+    },
+    {
+      "ancho": 1024,
+      "sinDesborde": true
+    },
+    {
+      "ancho": 1440,
+      "sinDesborde": true
+    }
+  ],
+  "zoom200": true,
+  "medianaMs": 281.17,
+  "minMs": 257.08,
+  "maxMs": 319.36
+}

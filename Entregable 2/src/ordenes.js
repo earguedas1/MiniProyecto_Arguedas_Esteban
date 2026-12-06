@@ -53,8 +53,11 @@ export function iniciarOrdenes(api, alCambiarOcupado) {
     let cantidad;
     try {
       cantidad = crearOrden(contexto.seleccion.simbolo, porId('quantity').value, 'paper-validacion').qty;
+      porId('quantity').setAttribute('aria-invalid','false');
     } catch (error) {
+      porId('quantity').setAttribute('aria-invalid','true');
       aviso('order-error', error.message);
+      porId('quantity').focus();
       return;
     }
     const simbolo = contexto.seleccion.simbolo;

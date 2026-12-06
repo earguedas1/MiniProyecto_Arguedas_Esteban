@@ -1,0 +1,66 @@
+{
+  "url": "http://127.0.0.1:8790",
+  "fecha": "2026-12-05",
+  "chrome": "158.0.8127.108",
+  "checks": [
+    "HTTP 200",
+    "4 símbolos y gráfico",
+    "Demo visible, sin claves ni compra",
+    "Búsqueda y estado vacío",
+    "Filtro de movimiento",
+    "Orden por precio",
+    "Selección con teclado conserva foco",
+    "Error de entrada asociado",
+    "Restablecer ejemplos",
+    "5 anchos sin desborde",
+    "Texto al 200% sin pérdida por desborde",
+    "Movimiento reducido y colores forzados",
+    "Axe sin infracciones A/AA",
+    "Sin solicitudes de compra, Alpaca o errores JS"
+  ],
+  "total": 14,
+  "axe": {
+    "version": "4.11.0",
+    "violations": [],
+    "passes": 30
+  },
+  "errores": [],
+  "peticiones": [
+    {
+      "url": "http://127.0.0.1:8790/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/assets/css/style.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/src/public-main.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/src/mercado.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/src/ui.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/src/utils.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/src/demo.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/src/historial.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8790/assets/img/mark.svg",
+      "method": "GET"
+    }
+  ]
+}

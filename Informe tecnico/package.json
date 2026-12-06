@@ -1,0 +1,5 @@
+{
+  "name": "paper-desk-auditoria", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": {"audit": "node herramientas/auditar.mjs", "audit:pa11y": "node herramientas/pa11y.mjs"},
+  "devDependencies": {"playwright": "1.62.1", "axe-core": "4.11.0", "pa11y": "9.1.0"}
+}

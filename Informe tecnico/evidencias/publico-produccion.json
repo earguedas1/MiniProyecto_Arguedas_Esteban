@@ -1,0 +1,66 @@
+{
+  "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site",
+  "fecha": "2026-12-05",
+  "chrome": "158.0.8127.108",
+  "checks": [
+    "HTTP 200",
+    "4 símbolos y gráfico",
+    "Demo visible, sin claves ni compra",
+    "Búsqueda y estado vacío",
+    "Filtro de movimiento",
+    "Orden por precio",
+    "Selección con teclado conserva foco",
+    "Error de entrada asociado",
+    "Restablecer ejemplos",
+    "5 anchos sin desborde",
+    "Texto al 200% sin pérdida por desborde",
+    "Movimiento reducido y colores forzados",
+    "Axe sin infracciones A/AA",
+    "Sin solicitudes de compra, Alpaca o errores JS"
+  ],
+  "total": 14,
+  "axe": {
+    "version": "4.11.0",
+    "violations": [],
+    "passes": 30
+  },
+  "errores": [],
+  "peticiones": [
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/assets/css/style.css",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/src/public-main.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/src/mercado.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/src/ui.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/src/utils.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/src/demo.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/src/historial.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site/assets/img/mark.svg",
+      "method": "GET"
+    }
+  ]
+}

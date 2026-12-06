@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: No debe haber infracciones axe WCAG A/AA
+
+1 !== 0
+
+    at file:///Users/alonsoarguedas/Documents/Codex/2026-11-28/qui/work/informe-tecnico-repo/Informe%20tecnico/herramientas/auditar.mjs:86:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

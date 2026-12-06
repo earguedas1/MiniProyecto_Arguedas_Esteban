@@ -1,0 +1,24 @@
+PAPER DESK - ENTREGABLE 2
+
+Compatible con macOS y Windows.
+
+1. Instalar Node.js 22 o posterior desde https://nodejs.org/ si no está instalado.
+2. Extraer TODO el ZIP.
+3. Abrir una terminal en esta carpeta y ejecutar:
+
+   node server.mjs --open
+
+También se pueden usar los archivos Iniciar macOS.command o Iniciar Windows.bat.
+Si el sistema no abre el atajo, utilizar el comando anterior.
+
+4. Mantener la terminal abierta y abrir la dirección local que indique.
+5. Pulsar Conectar Alpaca e ingresar las claves de PAPER directamente en el
+   formulario local. No enviarlas por chat ni guardarlas en los archivos.
+
+Ver demostración permite explorar ejemplos ficticios, sin órdenes.
+Las compras Paper requieren revisar y confirmar manualmente cada orden.
+Para detener el servidor: Control + C en la terminal.
+No abrir index.html directamente ni usar Live Server.
+
+README.md contiene la explicación, enlaces de API y flujo de JavaScript.
+docs/VALIDACION.md describe pruebas y pendientes de comprobación real.

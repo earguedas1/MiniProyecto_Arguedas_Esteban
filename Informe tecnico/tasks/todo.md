@@ -5,5 +5,5 @@
 - [x] Build público sin claves ni órdenes.
 - [x] Pruebas finales, cobertura y revisión.
 - [x] Despliegue público verificado.
-- [ ] Informe Word renderizado y revisado.
+- [x] Informe Word renderizado y revisado.
 - [ ] PR y entrega local/ZIP verificados.

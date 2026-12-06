@@ -115,7 +115,7 @@ docs/                      Alcance, validación y capturas de demostración
 
 ## Verificar
 
-Ejecutar `node --test` o `npm test`: **26 pruebas** sin claves ni llamadas reales a
+Ejecutar `node --test` o `npm test`: **31 pruebas** sin claves ni llamadas reales a
 Alpaca. Cubren cálculos, inmutabilidad, límites, esquemas inválidos, errores HTTP,
 rutas locales, secretos, confirmación concurrente y conciliación.
 Las pruebas de navegador se documentan en `docs/VALIDACION.md`.

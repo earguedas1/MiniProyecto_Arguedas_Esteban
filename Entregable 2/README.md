@@ -137,3 +137,25 @@ No se modifica el proyecto de detallado correspondiente a Entregable 1.
 
 La conexión real de consulta se verificó con cuatro símbolos y 20 cierres diarios IEX;
 ver `docs/VALIDACION.md` y la captura `docs/capturas/alpaca-real-escritorio.png`.
+
+## Versión 1.1 y despliegue del informe técnico
+
+Demostración pública: https://paper-desk-arguedas-informe.cottonmockingbird32.chatgpt.site
+
+La publicación es una edición estática con ejemplos ficticios, búsqueda, filtros,
+ordenamiento e historial. No incluye el formulario de claves, el puente Node ni
+rutas de compra. La edición local mantiene la integración real con Alpaca Paper.
+Se verificaron HTTP 200, 14 comprobaciones de interfaz en Chrome y axe sin
+infracciones en el escenario auditado; ver `../Informe tecnico/evidencias/`.
+
+Cambios de esta versión: historial reutilizado hasta 30 segundos, con máximo
+16 entradas por símbolo/período y borrado al cambiar conexión; selección sin
+reconstruir filas; contraste mejorado; filtros y errores con semántica accesible;
+panel `src/mercado.js` compartido por entradas local y pública.
+Las cotizaciones actuales, permisos y órdenes nunca se almacenan en esa caché.
+
+Para generar el sitio público: `node scripts/build-public.mjs` (o `npm run build:public`).
+La carpeta `dist/` contiene únicamente nueve archivos estáticos permitidos.
+No se publica la raíz de este proyecto. Pruebas actuales: `node --test`, 31 aprobadas.
+El diagnóstico, las comparaciones, comandos de auditoría y el informe Word están
+en la carpeta `Informe tecnico` del repositorio.

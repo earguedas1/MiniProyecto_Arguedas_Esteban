@@ -1,0 +1,15 @@
+{
+  "proveedor": "ficticio, sin conexión a Alpaca",
+  "checks": [
+    "Conexión ficticia y borrado de campos",
+    "Cantidad inválida asociada al campo",
+    "Cancelar no envía órdenes",
+    "Doble clic produce un solo POST y distingue aceptación",
+    "Respuesta perdida bloquea nuevos envíos",
+    "Recarga concilia sin repetir la compra",
+    "Desconexión durante consulta limpia estado ocupado"
+  ],
+  "total": 7,
+  "comprasFicticias": 2,
+  "errores": []
+}

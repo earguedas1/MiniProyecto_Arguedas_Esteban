@@ -1,16 +1,25 @@
+import { transformarBarras } from './utils.js';
 // Solo cierres históricos: nunca cotizaciones actuales, permisos, activos u órdenes.
-export function crearConsultaHistorial(consultar, { ahora = Date.now, ttl = 30_000, limite = 16 } = {}) {
+export function crearConsultaHistorial(consultar, {
+  ahora = Date.now,
+  ttl = 30_000,
+  limite = 16
+} = {}) {
   const entradas = new Map();
-  function invalidar() { entradas.clear(); }
+  function invalidar() {
+    entradas.clear();
+  }
   function obtener(simbolo, dias) {
     const clave = `${simbolo}:${dias}`;
     const anterior = entradas.get(clave);
     if (anterior && anterior.expira > ahora()) return anterior.promesa;
     if (entradas.size >= limite) entradas.delete(entradas.keys().next().value);
-    const entrada = { expira: Infinity };
+    const entrada = {
+      expira: Infinity
+    };
     entrada.promesa = Promise.resolve().then(() => consultar(simbolo, dias)).then(datos => {
       // Una respuesta vacía o inválida debe poder reintentarse sin esperar el TTL.
-      if (!Array.isArray(datos?.bars) || !datos.bars.length) throw new Error('No hay datos históricos válidos para este símbolo y período.');
+      transformarBarras(datos);
       entrada.expira = ahora() + ttl;
       return datos;
     }).catch(error => {
@@ -20,5 +29,8 @@ export function crearConsultaHistorial(consultar, { ahora = Date.now, ttl = 30_0
     entradas.set(clave, entrada);
     return entrada.promesa;
   }
-  return { obtener, invalidar };
+  return {
+    obtener,
+    invalidar
+  };
 }

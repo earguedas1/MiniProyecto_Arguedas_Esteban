@@ -1,0 +1,6 @@
+:root { font-family: system-ui, sans-serif; color: #202121; background: #f6f6f2; }
+body { margin: 0; }
+header, main { max-width: 76rem; margin: auto; padding: 1.5rem; }
+nav { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #665700; outline-offset: 4px; }

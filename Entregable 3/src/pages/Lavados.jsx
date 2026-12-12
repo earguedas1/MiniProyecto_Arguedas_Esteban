@@ -1,13 +1,15 @@
-import { Link } from 'react-router';
 import catalogo from '../data/catalogo.js';
 import { moneda } from '../plan.js';
 import PlanLateral from '../components/PlanLateral.jsx';
 
-export default function Lavados({ plan, cambiar }) {
+export default function Lavados({ plan, cambiar, conectar }) {
   return <>
     <div className="page-heading"><p className="eyebrow">PASO 01 / ELEGÍ EL SERVICIO</p>
       <h1 tabIndex="-1">Un buen lavado empieza con un plan.</h1>
       <p>Elegí tu servicio, consultá el clima y prepará una fecha tentativa.</p>
+      <div className="page-actions"><p className="help">Consultá el clima de Open-Meteo sin cuenta ni claves.</p>
+        <button className="button" onClick={conectar}>Conectar API</button>
+      </div>
     </div>
     <div className="workspace"><section aria-labelledby="lavados-title">
       <div className="section-heading"><h2 id="lavados-title">¿Qué vehículo vamos a cuidar?</h2>
@@ -27,7 +29,6 @@ export default function Lavados({ plan, cambiar }) {
         </label>)}
       </fieldset>
       <div className="page-actions"><p className="help">Tarifas del catálogo de Elite Car Detailing, en colones.</p>
-        {plan.lavado ? <Link className="button" to="/clima">Continuar con el clima →</Link> : <button className="button" disabled>Elegí un lavado para continuar</button>}
       </div>
     </section><PlanLateral plan={plan} /></div>
   </>;

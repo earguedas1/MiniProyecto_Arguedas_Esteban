@@ -9,7 +9,8 @@ import { planInicial } from './plan.js';
 
 export default function App() {
   const [plan, setPlan] = useState({ ...planInicial });
-  const pronostico = usePronostico(plan.zona);
+  const [conectado, setConectado] = useState(false);
+  const pronostico = usePronostico(plan.zona, conectado);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   useEffect(() => {
@@ -17,12 +18,13 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [pathname]);
   const cambiar = cambios => setPlan(anterior => ({ ...anterior, ...cambios }));
-  const actualizar = () => { cambiar({ fecha: null }); pronostico.reintentar(); };
-  const reiniciar = () => { setPlan({ ...planInicial }); navigate('/'); };
+  const actualizar = () => { cambiar({ fecha: null }); setConectado(true); pronostico.reintentar(); };
+  const conectar = () => { actualizar(); navigate('/clima'); };
+  const reiniciar = () => { setConectado(false); setPlan({ ...planInicial }); navigate('/'); };
   return <>
     <Header />
     <main id="contenido"><Routes>
-      <Route path="/" element={<Lavados plan={plan} cambiar={cambiar} />} />
+      <Route path="/" element={<Lavados plan={plan} cambiar={cambiar} conectar={conectar} />} />
       <Route path="/clima" element={<Clima plan={plan} cambiar={cambiar} pronostico={pronostico} actualizar={actualizar} />} />
       <Route path="/resumen" element={<Resumen plan={plan} pronostico={pronostico} actualizar={actualizar} reiniciar={reiniciar} />} />
       <Route path="*" element={<><h1 tabIndex="-1">Página no encontrada.</h1><Link to="/">Volver al inicio</Link></>} />

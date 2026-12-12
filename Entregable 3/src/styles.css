@@ -35,7 +35,7 @@ img, svg { display: block; }
 main { max-width: 82rem; margin: auto; padding: var(--s10) var(--s8); min-height: 78vh; }
 .page-heading { margin-bottom: var(--s8); }
 .eyebrow { font-size: .68rem; font-weight: 750; letter-spacing: .14em; color: var(--muted); margin-bottom: var(--s3); }
-.page-heading > p:last-child { color: var(--muted); margin-top: var(--s4); max-width: 43rem; }
+.page-heading > p:not(.eyebrow) { color: var(--muted); margin-top: var(--s4); max-width: 43rem; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); align-items: start; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); margin-bottom: var(--s5); flex-wrap: wrap; }
 .select-field { display: grid; gap: var(--s1); font-size: .8rem; font-weight: 600; }

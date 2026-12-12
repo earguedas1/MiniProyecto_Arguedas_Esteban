@@ -1,7 +1,7 @@
 # Validación de Elite Planner
 
-Revisión realizada el **12 de diciembre de 2026**, sobre el código del commit
-`c6539f6` y la documentación incorporada posteriormente. Entorno: Node.js 24.22.3,
+Revisión realizada el **12 de diciembre de 2026**, sobre la versión con el botón
+**Conectar API** y su documentación actualizada. Entorno: Node.js 24.22.3,
 npm 10.8.2 y Chrome aislado mediante Playwright. Las pruebas no utilizaron pestañas
 personales ni cuentas de terceros.
 
@@ -11,7 +11,7 @@ personales ni cuentas de terceros.
 - `npm run build`: compilación correcta; JavaScript comprimido de aproximadamente
   88 kB y CSS comprimido de aproximadamente 2,5 kB.
 - `npm audit`: cero vulnerabilidades reportadas en el archivo de bloqueo.
-- Navegador: **20 comprobaciones aprobadas**; el recorrido real no produjo
+- Navegador: **23 comprobaciones aprobadas**; el recorrido real no produjo
   errores ni advertencias de consola.
 - Consultas reales desde Chrome: **HTTP 200** a Open-Meteo para **San José y
   Heredia**, con siete días y sin credenciales.
@@ -19,6 +19,14 @@ personales ni cuentas de terceros.
 - Capturas de escritorio y celular inspeccionadas visualmente.
 
 ## Comprobaciones en navegador
+
+Además del recorrido original de veinte comprobaciones se validaron tres casos:
+el inicio no consulta antes de pulsar **Conectar API**, el botón navega a clima y
+carga datos reales; entrar directamente a clima espera el clic; empezar otro plan
+vuelve al estado desconectado. Los tres casos se aprobaron junto con el recorrido
+completo. Las capturas se actualizaron con el nuevo botón.
+
+### Recorrido base
 
 1. Acceder directamente a `/resumen` presenta un plan incompleto, no inventa datos.
 2. Cambiar vehículo modifica las tarifas y seleccionar un lavado actualiza el plan.
@@ -40,7 +48,7 @@ personales ni cuentas de terceros.
 
 Las comprobaciones 14-20 usan respuestas controladas **solo en la prueba de
 navegador**, para reproducir fallos de forma determinista. La aplicación entregada
-consulta exclusivamente Open-Meteo y no contiene un modo demo ni un respaldo
+consulta exclusivamente Open-Meteo después de conectar y no contiene un modo demo ni un respaldo
 ficticio. Se corrigió un selector del script de prueba que buscaba la temperatura
 como texto exacto sin considerar la temperatura mínima contenida en el mismo
 elemento; la aplicación no necesitó cambios para superar ese escenario.
@@ -60,7 +68,7 @@ elemento; la aplicación no necesitó cambios para superar ese escenario.
 | Código organizado | pages, components, services, hooks, data y reglas del plan |
 | Documentación técnica | README con instalación, framework, API, estructura y estado |
 | Decisiones justificadas | README y ALCANCE.md |
-| Historial de commits | Cinco avances descriptivos en rama y PR del mismo repositorio |
+| Historial de commits | Cinco avances iniciales y actualización del botón en el mismo PR |
 | ZIP local ejecutable | Código completo y lockfile; instalación mediante npm ci |
 | Capturas opcionales | `docs/capturas`, datos reales y error controlado identificados |
 | Video opcional | No incluido en el alcance sencillo solicitado |
@@ -82,7 +90,8 @@ la disponibilidad del servicio externo pueden cambiar después de esta revisión
 
 1. Ejecutar `npm ci` y `npm start`, abrir la URL de la terminal.
 2. Elegir 4x4/Pick-up y Premium cerámico: tarifa del catálogo **₡23.990**.
-3. Continuar a clima y comprobar en Network una consulta a Open-Meteo.
+3. Pulsar **Conectar API** en el inicio: abre clima y muestra la carga.
+   Comprobar en Network la consulta a Open-Meteo. Antes del clic no debe haberla.
 4. Seleccionar un día y abrir el resumen: comprobar zona, fecha y tarifa.
 5. Descargar el TXT y revisar su contenido.
 6. Cambiar zona: la fecha anterior debe desaparecer.

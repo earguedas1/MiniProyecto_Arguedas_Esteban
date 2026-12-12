@@ -43,7 +43,10 @@ sistema (cmd)** o los comandos equivalentes `npm.cmd ci` y `npm.cmd start`.
 
 1. **Lavado (`/`):** elegir motocicleta, automóvil, SUV o 4x4/Pick-up y seleccionar
    Básico, Premium o Premium cerámico. La tarifa cambia con el vehículo.
-2. **Clima y fecha (`/clima`):** elegir San José, Heredia, Alajuela o Cartago.
+2. Pulsar **Conectar API** en el inicio: abre **Clima y fecha (`/clima`)** e inicia
+   la consulta real. Antes de pulsarlo no se consulta la API. Si se entra a
+   `/clima` directamente, allí también aparece el botón para iniciar la consulta.
+   Elegir San José, Heredia, Alajuela o Cartago.
    Aparecen hasta siete días de Open-Meteo con temperaturas y probabilidad de
    lluvia. Elegir una fecha. El filtro muestra solo días con probabilidad menor a
    50%; si no hay coincidencias, permite volver a mostrar todos.
@@ -51,7 +54,8 @@ sistema (cmd)** o los comandos equivalentes `npm.cmd ci` y `npm.cmd start`.
    **Descargar resumen TXT** guarda una copia compatible con Mac y Windows.
 4. Navegar entre pasos conserva la selección. Cambiar zona o actualizar el
    pronóstico borra la fecha para que se elija con los datos correspondientes.
-5. **Empezar otro plan** restablece la selección. Recargar la página también la
+5. **Empezar otro plan** restablece la selección y vuelve a esperar el clic en
+   **Conectar API**. Recargar la página también la
    borra: el estado vive en memoria, no en una base de datos o localStorage.
 
 Es una planificación de **un lavado para un vehículo**. No realiza reservas,
@@ -109,7 +113,9 @@ docs/                       Alcance, validación y capturas
 
 Se mantiene el estado del plan en `App` y se pasa a las tres páginas mediante
 props. `Clima` conserva su filtro con `useState`. El hook utiliza `useEffect` para
-sincronizar la zona con el servicio y ejecutar su limpieza al cambiarla. Las
+sincronizar la zona con el servicio y ejecutar su limpieza al cambiarla. Un estado
+`conectado` en App habilita la consulta solo después de pulsar **Conectar API**;
+el hook muestra un estado desconectado hasta entonces. Las
 respuestas se transforman a `{ fecha, minima, maxima, lluvia, codigo }` y React
 renderiza la lista mediante `map`.
 

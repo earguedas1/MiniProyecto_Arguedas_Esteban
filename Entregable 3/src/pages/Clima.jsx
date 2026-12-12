@@ -22,11 +22,12 @@ export default function Clima({ plan, cambiar, pronostico, actualizar }) {
         <label className="select-field">Zona de consulta<select value={plan.zona} onChange={e => cambiar({ zona: e.target.value, fecha: null })}>
           {zonas.map(z => <option key={z.id} value={z.id}>{z.nombre}</option>)}
         </select></label>
-        <button className="button secondary" onClick={actualizar} disabled={pronostico.estado === 'cargando'}>Actualizar pronóstico</button>
+        {pronostico.estado !== 'desconectado' && <button className="button secondary" onClick={actualizar} disabled={pronostico.estado === 'cargando'}>Actualizar pronóstico</button>}
       </div>
       <p className="help">Referencia del centro de cada ciudad, en horario de Costa Rica.</p>
       <div className="weather-filter"><label className="check-field"><input type="checkbox" checked={menosLluvia} onChange={e => setMenosLluvia(e.target.checked)} /> Solo días con menos de 50% de lluvia</label></div>
       <div aria-busy={pronostico.estado === 'cargando'}>
+        {pronostico.estado === 'desconectado' && <Estado titulo="Conectá la API para ver el clima" accion="Conectar API" onAccion={actualizar}><p>Consultaremos el pronóstico real de la zona que elegiste. No necesitás cuenta ni claves.</p></Estado>}
         {pronostico.estado === 'cargando' && <Estado titulo="Consultando Open-Meteo…"><p>Estamos buscando el pronóstico de esta zona.</p></Estado>}
         {pronostico.estado === 'error' && <Estado tipo="error" titulo="No pudimos cargar el pronóstico" accion="Reintentar consulta" onAccion={actualizar}><p>{pronostico.mensaje}</p></Estado>}
         {pronostico.estado === 'listo' && (dias.length ? <fieldset className="weather-days">

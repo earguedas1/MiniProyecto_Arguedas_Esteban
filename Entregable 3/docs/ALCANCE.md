@@ -12,6 +12,8 @@ entregas 1 y 2.
 - Zonas predefinidas de Costa Rica. Pronóstico real de siete días mediante
   Open-Meteo, sin registro, claves ni servidor de credenciales.
 - Temperatura mínima/máxima y probabilidad máxima diaria de precipitación.
+- Botón Conectar API en el inicio: abre la vista del clima e inicia la consulta.
+  Sin consultas automáticas al abrir o reiniciar la aplicación.
 - Estados de carga, error con reintento, datos ausentes y filtro sin resultados.
 - Conservar selección al navegar; cambiar de zona invalida la fecha anterior.
 - Resumen con servicio, vehículo, tarifa, zona, fecha y pronóstico de esa zona.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { obtenerPrecio, fechaCostaRica, crearResumen } from '../src/plan.js';
+import { obtenerPrecio, fechaCostaRica, crearResumen, textoResumen } from '../src/plan.js';
 
 test('las doce tarifas coinciden con el catálogo del emprendimiento', () => {
   const esperado = { moto: [5990, 8990, 11990], automovil: [8990, 14990, 18990], suv: [11990, 17990, 21990], pickup: [11990, 19990, 23990] };
@@ -33,4 +33,13 @@ test('no genera un plan incompleto, vencido o con clima de otra zona', () => {
   assert.throws(() => crearResumen(plan, clima, '2026-12-15'));
   assert.throws(() => crearResumen(plan, { ...clima, zonaId: 'heredia' }, '2026-12-12'));
   assert.throws(() => crearResumen({ ...plan, fecha: '2026-12-15' }, clima, '2026-12-12'));
+});
+
+test('el resumen descargable identifica el carácter tentativo y los datos ausentes', () => {
+  const texto = textoResumen(crearResumen(plan, clima, '2026-12-12'));
+  assert.match(texto, /Premium/);
+  assert.match(texto, /San José/);
+  assert.match(texto, /Sin dato/);
+  assert.match(texto, /Open-Meteo/);
+  assert.match(texto, /no confirma una reserva/i);
 });

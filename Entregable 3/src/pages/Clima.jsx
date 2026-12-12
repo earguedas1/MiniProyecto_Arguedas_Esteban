@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { zonas } from '../data/zonas.js';
-import { fechaLegible } from '../plan.js';
+import { fechaLegible, fechaCostaRica } from '../plan.js';
 import { descripcionClima, temperatura, probabilidad } from '../services/clima.js';
 import Estado from '../components/Estado.jsx';
 import IconoClima from '../components/IconoClima.jsx';
@@ -10,7 +10,8 @@ import PlanLateral from '../components/PlanLateral.jsx';
 
 export default function Clima({ plan, cambiar, pronostico, actualizar }) {
   const [menosLluvia, setMenosLluvia] = useState(false);
-  const dias = (pronostico.datos?.dias ?? []).filter(d => !menosLluvia || (d.lluvia !== null && d.lluvia < 50));
+  const disponibles = (pronostico.datos?.dias ?? []).filter(d => d.fecha >= fechaCostaRica());
+  const dias = disponibles.filter(d => !menosLluvia || (d.lluvia !== null && d.lluvia < 50));
   return <>
     <div className="page-heading"><p className="eyebrow">PASO 02 / CONSULTÁ EL CLIMA</p>
       <h1 tabIndex="-1">Busquemos una fecha para tu lavado.</h1>
@@ -45,7 +46,7 @@ export default function Clima({ plan, cambiar, pronostico, actualizar }) {
       <FuenteClima consultado={pronostico.datos?.consultado} />
       {!plan.lavado && <p className="tentative">Todavía falta <Link to="/">elegir un lavado</Link> para completar el plan.</p>}
       <div className="page-actions"><Link className="text-link" to="/">← Cambiar lavado</Link>
-        {plan.lavado && plan.fecha && pronostico.estado === 'listo' ? <Link className="button" to="/resumen">Ver resumen del plan →</Link> : <button className="button" disabled>Elegí lavado y fecha para continuar</button>}
+        {plan.lavado && disponibles.some(d => d.fecha === plan.fecha) && pronostico.estado === 'listo' ? <Link className="button" to="/resumen">Ver resumen del plan →</Link> : <button className="button" disabled>Elegí lavado y fecha para continuar</button>}
       </div>
     </section><PlanLateral plan={plan} /></div>
   </>;

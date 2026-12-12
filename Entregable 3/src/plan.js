@@ -44,3 +44,17 @@ export function crearResumen(plan, clima, hoy = fechaCostaRica()) {
     zona: { ...zona }, dia: { ...dia }, precio,
   };
 }
+
+export function textoResumen(resumen) {
+  const dato = (valor, unidad) => valor === null ? 'Sin dato' : `${valor}${unidad}`;
+  return [
+    'ELITE PLANNER - PLAN DE LAVADO',
+    `Vehículo: ${resumen.vehiculo.nombre}`, `Servicio: ${resumen.lavado.nombre}`,
+    `Precio informativo: ${moneda(resumen.precio)}`, `Zona: ${resumen.zona.nombre}`,
+    `Fecha tentativa: ${fechaLegible(resumen.dia.fecha)}`,
+    `Temperatura: mínima ${dato(resumen.dia.minima, ' °C')}, máxima ${dato(resumen.dia.maxima, ' °C')}`,
+    `Probabilidad máxima diaria de precipitación: ${dato(resumen.dia.lluvia, '%')}`,
+    'Fuente del pronóstico: Open-Meteo (https://open-meteo.com/), CC BY 4.0.',
+    '', 'Este plan no confirma una reserva. El pronóstico puede cambiar.',
+  ].join('\r\n');
+}

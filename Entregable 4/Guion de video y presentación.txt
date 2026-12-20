@@ -1,0 +1,23 @@
+ELITE PLANNER | Guion para grabar y presentar
+Esteban Arguedas Barquero
+Duración orientativa: 4 a 5 minutos. Abrí la URL pública en una ventana privada y la carpeta del proyecto en VS Code. Usá el pronóstico que aparezca el día de la grabación.
+
+0:00 — Abrir el enlace público y mostrar la dirección
+«En Elite Car Detailing, una de las preguntas antes de lavar el carro es qué día conviene hacerlo. Con Elite Planner puedo consultar el precio y revisar el pronóstico antes de coordinar la cita. Voy a preparar un plan como lo haría un cliente.»
+
+0:30 — Elegir 4x4 / Pick-up y Premium cerámico
+«Para este vehículo, el Premium cerámico cuesta 23.990 colones. Ese precio sale del catálogo del negocio. Ahora voy a tocar Conectar API. Ahí se hace la petición a Open-Meteo, así que cualquiera que abra este enlace puede probarlo sin registrarse.» Mostrá una fecha y leé un dato real de la pantalla. Cambiá de zona y elegí un día. Abrí el resumen y descargá el TXT.
+
+1:30 — Abrir src/App.jsx y src/pages en VS Code
+«Tengo tres pantallas. App guarda el vehículo, el lavado, la zona y la fecha para que pueda pasar de una a otra sin perder lo elegido. En Lavados leo los precios del catálogo. Clima muestra lo que llegó de la API y Resumen reúne las dos fuentes. Al recargar la página empiezo otro plan.»
+
+2:15 — Mostrar usePronostico.js y services/clima.js
+«Aquí es donde la zona se convierte en una consulta. Envío las coordenadas y pido máximas, mínimas y probabilidad de lluvia. Uno de los problemas que había que resolver era qué hacer si cambiaba de ciudad mientras esperaba. Cancelo la petición anterior para que una respuesta de San José no sustituya la de Heredia. Si falta un valor, lo marco como sin dato. Si falla la conexión, aparece un botón para reintentar.»
+
+3:00 — Mostrar tests, ejecutar npm test y abrir firebase.json
+«Estas pruebas comprueban, entre otras cosas, que el precio sea correcto y que el resumen no acepte una fecha de otra zona. Pasaron las once. También ajusté cuándo se pide el pronóstico: antes se consultaba al entrar y ahora el catálogo se puede revisar sin hacer esa petición. En Firebase publico la carpeta dist que genera Vite. Al abrir directamente /clima, Hosting carga la aplicación y React muestra esa vista.» Volvé a la URL pública y recargá /clima para demostrarlo.
+
+4:00 — Cierre de la presentación
+«La planificación termina con un resumen que se puede guardar. Para una próxima versión mediría cuánto tarda repetir la consulta de una misma ciudad y si vale la pena guardar ese pronóstico unos minutos. Tendría que mostrar la hora del dato para que la persona sepa qué tan reciente es.»
+
+Para la exposición oral podés usar el mismo orden: necesidad del negocio, recorrido, decisión técnica, evidencia y mejora. Compartí la grabación con el acceso que permita el curso. Comprobá que abra desde una ventana privada antes de pegar el enlace en el README y en el Word.

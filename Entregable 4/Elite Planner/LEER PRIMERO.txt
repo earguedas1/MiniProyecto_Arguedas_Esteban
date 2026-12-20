@@ -1,0 +1,48 @@
+ELITE PLANNER - PROYECTO FINAL
+Esteban Arguedas Barquero
+
+Estas instrucciones sirven para MAC y WINDOWS.
+
+REQUISITOS
+- Node.js 24 recomendado (mínimo 22.22.0): https://nodejs.org/
+- Chrome, Edge o Firefox actualizado.
+- Internet para instalar dependencias y consultar el pronóstico real.
+- No se necesita cuenta ni clave de API.
+
+COMO ABRIR EL PROYECTO
+1. Abrir la carpeta Elite Planner.
+2. Abrir la carpeta que contiene package.json con Visual Studio Code.
+3. Abrir Terminal > Nueva terminal.
+4. Ejecutar:
+
+   npm ci
+
+5. Al terminar, ejecutar:
+
+   npm start
+
+6. Abrir la dirección que imprime la terminal, normalmente:
+   http://127.0.0.1:5173
+   Si el puerto está ocupado, Vite indica otro.
+7. Mantener la terminal abierta. Para detener: Control + C.
+
+En Windows, si PowerShell bloquea npm.ps1, usar Símbolo del sistema (cmd)
+o ejecutar npm.cmd ci y npm.cmd start.
+
+No abrir index.html con doble clic ni usar Live Server.
+
+PARA PROBAR
+Elegir vehículo y lavado > pulsar Conectar API > elegir fecha > ver resumen.
+El botón abre la pantalla del clima y carga los datos reales de Open-Meteo.
+No se consulta la API hasta pulsar el botón. Si se abre la pantalla del clima
+directamente, también aparece allí el botón Conectar API.
+Se puede descargar el resumen en TXT o empezar otro plan.
+Es una fecha tentativa: no confirma una reserva.
+Al recargar se borra la selección.
+
+PRUEBAS: npm test
+COMPILAR: npm run build
+REVISAR COMPILACION: npm run preview
+
+README.md explica el código, las rutas, el estado y Open-Meteo.
+docs/VALIDACION.md contiene el resultado de las verificaciones.

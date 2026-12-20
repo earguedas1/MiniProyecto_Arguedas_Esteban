@@ -5,12 +5,12 @@ Esteban Arguedas Barquero. JavaScript avanzado, semana 4.
 ## Acceso para evaluación
 
 - [Repositorio en GitHub](https://github.com/earguedas1/MiniProyecto_Arguedas_Esteban)
-- Despliegue en Firebase Hosting pendiente de publicación y verificación.
+- [Abrir Elite Planner en Firebase Hosting](https://elite-planner-arguedas-s4.web.app)
 - Video de demostración pendiente de grabación.
 
 ## Publicación en Firebase Hosting
 
-Desde esta carpeta, ejecutar `npm ci` y `npm run build`. Con la CLI de Firebase autenticada, ejecutar `firebase deploy --only hosting --project ID_DEL_PROYECTO` con el identificador del proyecto de la entrega. Hosting sirve la carpeta dist y resuelve las rutas de React mediante index.html. Abrir la URL que devuelve la CLI en una ventana privada, recargar /clima y probar Conectar API y la descarga TXT.
+Desde esta carpeta, ejecutar `npm ci` y `npm run build`. Con la CLI de Firebase autenticada, ejecutar `firebase deploy --only hosting --project elite-planner-arguedas-s4` con el identificador del proyecto de la entrega. Hosting sirve la carpeta dist y resuelve las rutas de React mediante index.html. Abrir la URL que devuelve la CLI en una ventana privada, recargar /clima y probar Conectar API y la descarga TXT.
 
 Aplicación React para elegir un lavado de Elite Car Detailing, consultar el
 pronóstico real de una zona y preparar un resumen con una fecha tentativa.
